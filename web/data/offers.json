@@ -1,7 +1,7 @@
 {
  "amex-membership-rewards": {
   "program": "Amex Membership Rewards",
-  "updated": "2026-11-30",
+  "updated": "2026-12-07",
   "items": [
    {
     "kind": "sammeln",
@@ -29,14 +29,6 @@
    },
    {
     "kind": "sammeln",
-    "title": "Amex Offers: BAUHAUS 500 Extrapunkte",
-    "detail": "Ab 50 € Umsatz bei BAUHAUS 500 Membership Rewards Punkte. Personalisiert, vorher in der Amex App aktivieren.",
-    "until": "2026-12-07",
-    "url": "https://www.mydealz.de/deals/amex-offers-bauhaus-50-euro-ausgeben-500-membership-reward-points-erhalten-personalisiert-2835874",
-    "source": "mydealz.de"
-   },
-   {
-    "kind": "sammeln",
     "title": "Amex Offers: E-Auto laden, 500 Extrapunkte",
     "detail": "Ab 30 € Umsatz an teilnehmenden Ladestationen 500 Punkte. Personalisiert, in der App aktivieren.",
     "until": "2026-12-31",
@@ -44,26 +36,50 @@
     "source": "mydealz.de"
    },
    {
-    "kind": "einloesen",
-    "title": "Flying Blue Promo Rewards: neue Liste ab 1. Dezember",
-    "detail": "Die November-Liste ist abgelaufen. Flying Blue veröffentlicht monatlich bis zu 25 % günstigere Prämienflüge, MR wandeln 5:4 zu Flying Blue.",
-    "until": "monatlich",
-    "url": "https://www.loyaltytip.com/airline/air-france-klm/flying-blue-promotions/",
-    "source": "loyaltytip.com"
+    "kind": "sammeln",
+    "title": "Amex Offers: adidas 1.000 Extrapunkte",
+    "detail": "Je 100 € Umsatz 1.000 Punkte, bis zu 2-mal. Personalisiert, in der Amex App aktivieren.",
+    "until": "2026-12-31",
+    "url": "https://www.dealdoktor.de/amex-offers/",
+    "source": "dealdoktor.de"
+   },
+   {
+    "kind": "sammeln",
+    "title": "Amex Offers: Manufactum 1.500 Extrapunkte",
+    "detail": "Ab 100 € Umsatz 1.500 Punkte. Personalisiert.",
+    "until": "2027-01-19",
+    "url": "https://www.dealdoktor.de/amex-offers/",
+    "source": "dealdoktor.de"
+   },
+   {
+    "kind": "sammeln",
+    "title": "Amex Offers: 750 Punkte für 10 Zahlungen",
+    "detail": "10 Zahlungen ab je 20 €, überall. Personalisiert.",
+    "until": "2026-12-08",
+    "url": "https://www.dealdoktor.de/amex-offers/",
+    "source": "dealdoktor.de"
    },
    {
     "kind": "einloesen",
-    "title": "Aktuell kein Transferbonus in Deutschland",
-    "detail": "Der 35-%-Bonus zu Marriott betrifft laut Berichten das US-Programm. In Deutschland lief zuletzt 30 % zu Marriott bis 31.10.2026.",
-    "until": "Stand 30.11.2026",
-    "url": "https://www.meilen-koenig.de/en/blog/amex-transferpartner-deutschland-2026",
-    "source": "meilen-koenig.de"
+    "title": "30 % Transferbonus zu ALL Accor",
+    "detail": "Statt 3:1 jetzt 30:13, aus 30.000 MR werden 13.000 Accor-Punkte. Accor-Konto vorher verknüpfen, Namen müssen exakt übereinstimmen.",
+    "until": "2026-12-13",
+    "url": "https://pointsmag.com/membership-rewards-accor-transferbonus/",
+    "source": "pointsmag.com"
+   },
+   {
+    "kind": "einloesen",
+    "title": "Flying Blue Promo Rewards Dezember",
+    "detail": "Bis zu 50 % Rabatt, z. B. Amsterdam ↔ München Economy ab 4.000 Meilen, Business innerhalb Europas ab 15.000. MR wandeln 5:4 zu Flying Blue. Reisen bis 31.05.2027.",
+    "until": "2026-12-31",
+    "url": "https://cloud9club.net/flying-blue-promo-rewards/",
+    "source": "cloud9club.net"
    }
   ]
  },
  "hilton-honors": {
   "program": "Hilton Honors",
-  "updated": "2026-11-30",
+  "updated": "2026-12-07",
   "items": [
    {
     "kind": "sammeln",
@@ -72,14 +88,6 @@
     "until": "2026-12-31",
     "url": "https://onemileatatime.com/deals/hilton-honors-promotion/",
     "source": "onemileatatime.com"
-   },
-   {
-    "kind": "sammeln",
-    "title": "Cyber-Week-Sale: 2.000 Punkte pro Aufenthalt",
-    "detail": "Bei teilnehmenden Hotels weltweit, laut Bericht bis zu 30 % Rabatt. Aufenthalte bis 02.04.2027. Mit More Points to Play kombinierbar.",
-    "until": "2026-12-01",
-    "url": "https://www.insideflyer.com/posts/hilton-adds-2-000-honors-points-to-cyber-week-sale/",
-    "source": "insideflyer.com"
    },
    {
     "kind": "sammeln",
@@ -101,39 +109,15 @@
  },
  "miles-more": {
   "program": "Miles & More",
-  "updated": "2026-11-30",
+  "updated": "2026-12-07",
   "items": [
    {
     "kind": "sammeln",
-    "title": "My Challenge zur Black Week: bis zu 6.100 Meilen",
-    "detail": "Personalisiert in der Miles & More App (Startseite) aktivieren. Größter Posten: 4.500 Meilen ab 1.000 € Amazon-Umsatz über das Miles & More Shopping-Portal.",
-    "until": "2026-12-01",
-    "url": "https://frankfurtflyer.de/miles-more-my-challenge/",
-    "source": "frankfurtflyer.de"
-   },
-   {
-    "kind": "sammeln",
-    "title": "Amazon: bis zu 12 Meilen pro Euro",
-    "detail": "10 Meilen/€ in ausgewählten Kategorien plus 2 Meilen/€ ab 500 € Monatsumsatz, nur über die Miles & More Partnerseite.",
-    "until": "2026-11-30",
-    "url": "https://meilenoptimieren.com/miles-and-more-aktionen/",
-    "source": "meilenoptimieren.com"
-   },
-   {
-    "kind": "sammeln",
-    "title": "Sixt: bis zu 8 Meilen pro Euro",
-    "detail": "Im November buchen, Anmietung 01.11.2026 bis 31.01.2027, 2 bis 27 Tage.",
-    "until": "2026-11-30",
-    "url": "https://meilenoptimieren.com/miles-and-more-aktionen/",
-    "source": "meilenoptimieren.com"
-   },
-   {
-    "kind": "sammeln",
     "title": "Avis: bis zu 8.000 Bonusmeilen",
-    "detail": "Für Inhaber der Miles & More Kreditkarte, Anmietung bis 28.02.2027, ab Gruppe C, 4.000 bis 8.000 Meilen je nach Dauer.",
-    "until": "2026-12-31",
-    "url": "https://reisetopia.de/deals/miles-more-promo-avis/",
-    "source": "reisetopia.de"
+    "detail": "Für Inhaber der Miles & More Kreditkarte, über die Aktionsseite bis 30.12. buchen, Miete bis 28.02.2027 beenden. 4.500 bis 8.000 Extrameilen je nach Dauer.",
+    "until": "2026-12-30",
+    "url": "https://www.travel-insider.de/miles-and-more-blue-credit-card-dezember-2026/",
+    "source": "travel-insider.de"
    },
    {
     "kind": "sammeln",
@@ -155,7 +139,7 @@
     "kind": "einloesen",
     "title": "Payback zu Miles & More: aktuell kein Bonus",
     "detail": "Der letzte Transferbonus (10 %) lief im Juli 2026, davor 25 % im Januar. Im Januar lohnt es sich oft zu warten.",
-    "until": "Stand 26.11.2026",
+    "until": "Stand 07.12.2026",
     "url": "https://meilenoptimieren.com/transferbonus-payback-miles-and-more/",
     "source": "meilenoptimieren.com"
    },
@@ -184,18 +168,50 @@
     "source": "reisetopia.de"
    },
    {
-    "kind": "einloesen",
-    "title": "Meilenschnäppchen: Dezember-Liste noch offen",
-    "detail": "Die November-Schnäppchen (LOT, Brussels, ITA ab Business 20.000 bis 25.000 Meilen) waren nur bis 30.11. buchbar. Für Lufthansa, SWISS und Austrian gibt es keine Schnäppchen mehr.",
-    "until": "Stand 30.11.2026",
-    "url": "https://reisetopia.de/meilenschnaeppchen/",
+    "kind": "sammeln",
+    "title": "Blue Credit Card: 10.000 Meilen Willkommensbonus",
+    "detail": "Dazu 2 Business-Lounge-Gutscheine und 40 Points, Business-Variante 20.000 Meilen. Nur Neukunden ohne Status, Antrag bis 30.12.",
+    "until": "2026-12-30",
+    "url": "https://www.travel-insider.de/miles-and-more-blue-credit-card-dezember-2026/",
+    "source": "travel-insider.de"
+   },
+   {
+    "kind": "sammeln",
+    "title": "cadooz-Gutscheine: 6 Meilen pro Euro",
+    "detail": "Gutscheine über Miles & More bei cadooz kaufen, z. B. 600 Meilen für 100 €.",
+    "until": "Dezember 2026",
+    "url": "https://reisetopia.de/deals/monatliche-aktionen-miles-more-punkte-sammeln/",
     "source": "reisetopia.de"
+   },
+   {
+    "kind": "sammeln",
+    "title": "F.A.Z. und F.A.S. digital: 44.000 Meilen",
+    "detail": "12-Monats-Abo für 634,80 €.",
+    "until": "2026-12-31",
+    "url": "https://reisetopia.de/deals/monatliche-aktionen-miles-more-punkte-sammeln/",
+    "source": "reisetopia.de"
+   },
+   {
+    "kind": "einloesen",
+    "title": "Meilenschnäppchen Dezember",
+    "detail": "Mit Eurowings ab und nach Deutschland: Europa Economy 12.000 statt 28.000 Meilen, Business 25.000 statt 50.000 (hin und zurück). Reisen 15.01. bis 28.02.2027. Nicht umbuchbar.",
+    "until": "2026-12-31",
+    "url": "https://meilenoptimieren.com/miles-and-more-meilenschnaeppchen-angebote/",
+    "source": "meilenoptimieren.com"
+   },
+   {
+    "kind": "einloesen",
+    "title": "Meilenschnäppchen Langstrecke ab Brüssel",
+    "detail": "Brussels Airlines Business nach New York, Washington oder Los Angeles 61.000 statt 125.000 Meilen, hohe Zuzahlung (ca. 1.655 €). Reisen 15.03. bis 30.04.2027.",
+    "until": "2026-12-31",
+    "url": "https://meilenoptimieren.com/miles-and-more-meilenschnaeppchen-angebote/",
+    "source": "meilenoptimieren.com"
    }
   ]
  },
  "payback": {
   "program": "Payback",
-  "updated": "2026-11-30",
+  "updated": "2026-12-07",
   "items": [
    {
     "kind": "sammeln",
@@ -217,7 +233,7 @@
     "kind": "einloesen",
     "title": "Umwandlung zu Miles & More: aktuell kein Bonus",
     "detail": "Regulär 1 Punkt = 1 Meile. Letzte Boni: 25 % im Januar 2026 und 10 % im Juli 2026 (ab 4.000 Punkten). Wer nicht dringend Meilen braucht, wartet auf die nächste Aktion.",
-    "until": "Stand 30.11.2026",
+    "until": "Stand 07.12.2026",
     "url": "https://meilenoptimieren.com/transferbonus-payback-miles-and-more/",
     "source": "meilenoptimieren.com"
    }

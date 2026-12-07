@@ -203,7 +203,10 @@ const ef=new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR",maximumF
 const df=new Intl.DateTimeFormat("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"});
 const num=v=>{const n=parseFloat(String(v).replace(/\./g,"").replace(",","."));return isFinite(n)?n:NaN};
 const dec=v=>{const n=parseFloat(String(v).replace(",","."));return isFinite(n)?n:NaN};
-const today=()=>new Date().toISOString().slice(0,10);
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const fin=v=>v!==null&&v!==""&&typeof v!=="boolean"&&isFinite(v);
+const perUnit=u=>({Punkte:"Punkt",Meilen:"Meile"})[u]||u;
+const dayTxt=n=>n===0?"heute":n===1?"morgen":`in ${n} Tagen`;
 const fmtD=s=>{try{return df.format(new Date(s+"T12:00:00"))}catch(e){return s}};
 const okey=n=>String(n).toLowerCase().replace(/&/g," ").replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
 const safeUrl=u=>typeof u==="string"&&/^https:\/\//.test(u)?u:"";
@@ -214,15 +217,15 @@ const LS="punkte-konto-v1";
 
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2400)}
 function clean(p){
-  const h=Array.isArray(p.history)?p.history.filter(x=>x&&typeof x.d==="string"&&isFinite(x.v)).slice(-120):[];
-  return{name:String(p.name||"Programm").slice(0,40),unit:String(p.unit||"Punkte").slice(0,16),cpp:isFinite(p.cpp)?+p.cpp:null,color:okColor(p.color),expiry:/^\d{4}-\d{2}-\d{2}$/.test(p.expiry||"")?p.expiry:"",note:String(p.note||"").slice(0,80),balance:isFinite(p.balance)?+p.balance:0,updated:typeof p.updated==="string"?p.updated:"",order:isFinite(p.order)?+p.order:0,cards:Array.isArray(p.cards)?p.cards.filter(x=>typeof x==="string"&&/^[\w-]{1,60}$/.test(x)).slice(0,10):[],history:h}
+  const h=Array.isArray(p.history)?p.history.filter(x=>x&&typeof x.d==="string"&&fin(x.v)).map(x=>({d:x.d,v:+x.v})).slice(-120):[];
+  return{name:String(p.name||"Programm").slice(0,40),unit:String(p.unit||"Punkte").slice(0,16),cpp:fin(p.cpp)?+p.cpp:null,color:okColor(p.color),expiry:/^\d{4}-\d{2}-\d{2}$/.test(p.expiry||"")?p.expiry:"",note:String(p.note||"").slice(0,80),balance:fin(p.balance)?+p.balance:0,updated:typeof p.updated==="string"?p.updated:"",order:fin(p.order)?+p.order:0,cards:Array.isArray(p.cards)?p.cards.filter(x=>typeof x==="string"&&/^[\w-]{1,60}$/.test(x)).slice(0,10):[],history:h}
 }
 
 /* Speicher: Cloud (db) wenn verfügbar, sonst dieses Gerät */
 const local={
   load(){try{const o=JSON.parse(localStorage.getItem(LS)||"{}");for(const k in o)progs[k]=clean(o[k])}catch(e){}render()},
-  async save(id,p){try{localStorage.setItem(LS,JSON.stringify(progs))}catch(e){}},
-  async del(id){try{localStorage.setItem(LS,JSON.stringify(progs))}catch(e){}}
+  async save(id,p){localStorage.setItem(LS,JSON.stringify(progs))},
+  async del(id){localStorage.setItem(LS,JSON.stringify(progs))}
 };
 async function loadJson(path){try{const r=await fetch(path+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();try{localStorage.setItem("pk-cache-"+path,JSON.stringify(j))}catch(e){}return j}catch(e){try{return JSON.parse(localStorage.getItem("pk-cache-"+path)||"null")}catch(e2){return null}}}
 async function initStore(){
@@ -237,7 +240,7 @@ function expiryBadge(p){
   if(!p.expiry)return"";
   const days=Math.round((new Date(p.expiry+"T12:00:00")-new Date())/864e5);
   if(days<0)return`<span class="badge x">verfallen am ${esc(fmtD(p.expiry))}</span>`;
-  if(days<=90)return`<span class="badge w">verfällt in ${days} Tagen</span>`;
+  if(days<=90)return`<span class="badge w">verfällt ${dayTxt(days)}</span>`;
   return`<span class="badge">verfällt ${esc(fmtD(p.expiry))}</span>`;
 }
 function delta(p){
@@ -318,7 +321,7 @@ function render(){
       </div>
       <div class="cb">
         <span class="grow">${p.updated?"Stand vom "+esc(fmtD(p.updated)):"noch kein Stand"} ${delta(p)}</span>
-        ${(()=>{const o=liveOffers(p);return o&&o.items.length?`<span class="obadge">${o.items.length} Angebote</span>`:""})()}
+        ${(()=>{const o=liveOffers(p);return o&&o.items.length?`<span class="obadge">${o.items.length} ${o.items.length===1?"Angebot":"Angebote"}</span>`:""})()}
         ${p.cards.filter(c=>cardCat[c]).length?`<span class="badge">${p.cards.filter(c=>cardCat[c]).length===1?esc(cardCat[p.cards.find(c=>cardCat[c])].short||"1 Karte"):p.cards.filter(c=>cardCat[c]).length+" Karten"}</span>`:""}
         ${expiryBadge(p)}
         <button class="upd" data-upd="${esc(id)}">Stand ändern</button>
@@ -329,7 +332,7 @@ function render(){
         ${offersHtml(id,p)}
         ${spark(p,p.color)}
         <ul class="hist">${p.history.slice().reverse().slice(0,10).map(x=>`<li><span>${esc(fmtD(x.d))}</span><span>${esc(nf.format(x.v))}</span></li>`).join("")}</ul>
-        <div class="row"><button data-edit="${esc(id)}">Bearbeiten</button>${p.cpp!=null?`<span class="sub" style="align-self:center">${esc(String(p.cpp).replace(".",","))} ct pro ${esc(p.unit.replace(/n$/,""))}</span>`:""}</div>
+        <div class="row"><button data-edit="${esc(id)}">Bearbeiten</button>${p.cpp!=null?`<span class="sub" style="align-self:center">${esc(String(p.cpp).replace(".",","))} ct pro ${esc(perUnit(p.unit))}</span>`:""}</div>
       </div>
     </article>`).join("");
 }
@@ -359,10 +362,12 @@ function openSheet(m,id,preset){
   $("fExp").value=p?p.expiry:"";$("fCol").value=okColor(src.color);$("fNo").value=p?p.note:"";
   $("fBal").value=p?nf.format(p.balance):"";
   $("sheet").hidden=false;
+  if(!(history.state&&history.state.sheet))try{history.pushState({sheet:1},"")}catch(e){}
   setTimeout(()=>(m==="quick"||!id?(m==="quick"?$("fBal"):$("fName").value?$("fBal"):$("fName")):$("fName")).focus(),50);
 }
-function closeSheet(){$("sheet").hidden=true;editing=null}
-$("cancelBtn").onclick=closeSheet;
+function closeSheet(fromBack){$("sheet").hidden=true;editing=null;if(fromBack!==true&&history.state&&history.state.sheet)history.back()}
+window.addEventListener("popstate",()=>{if(!$("sheet").hidden)closeSheet(true)});
+$("cancelBtn").onclick=()=>closeSheet();
 $("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))closeSheet()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("sheet").hidden)closeSheet()});
 $("fBal").addEventListener("input",e=>{const raw=e.target.value.replace(/\D/g,"");e.target.value=raw?nf.format(+raw):""});
@@ -384,10 +389,10 @@ $("form").addEventListener("submit",async e=>{
       const t=today();const last=p.history[p.history.length-1];
       if(last&&last.d===t)last.v=b;else p.history.push({d:t,v:b});
       p.history=p.history.slice(-120);p.balance=b;p.updated=t;
-    }
+    }else p.updated=today();
   }
   progs[id]=p;render();closeSheet();
-  try{await store.save(id,p);toast("Gespeichert")}catch(err){toast(err&&err.code==="quota_exceeded"?"Speicher voll":"Speichern fehlgeschlagen")}
+  try{await store.save(id,p);toast("Gespeichert")}catch(err){toast(err&&err.name==="QuotaExceededError"?"Speicher voll":"Speichern fehlgeschlagen")}
 });
 $("delBtn").onclick=async()=>{
   if(!delArmed){delArmed=true;$("delBtn").classList.add("sure");$("delBtn").textContent="Wirklich löschen?";return}
@@ -420,18 +425,12 @@ async function importText(t,silent){
   if(!o||typeof o!=="object"||Array.isArray(o)){if(!silent)toast("Ungültiger Text");return false}
   const n={};for(const [id,v] of Object.entries(o)){if(/^[\w-]{1,60}$/.test(id)&&v&&typeof v==="object")n[id]=clean(v)}
   if(!Object.keys(n).length){if(!silent)toast("Keine Programme gefunden");return false}
-  progs=n;await store.save();render();toast(Object.keys(n).length+" Programme übernommen");return true;
+  progs=n;render();try{await store.save()}catch(e){toast("Speichern fehlgeschlagen");return false}const k=Object.keys(n).length;toast(k+(k===1?" Programm":" Programme")+" übernommen");return true;
 }
-$("pasteIn").addEventListener("input",e=>{importText(e.target.value).then(ok=>{if(ok)e.target.value=""})});
+$("pasteIn").addEventListener("input",e=>{const t=e.target.value.trim();if(!t)return;importText(t,!(e.inputType==="insertFromPaste"||t.endsWith("}"))).then(ok=>{if(ok)e.target.value=""})});
 async function tryClipboard(){if(Object.keys(progs).length)return;try{const t=await navigator.clipboard.readText();if(t&&t.startsWith("PUNKTEKONTO:"))importText(t,true)}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)tryClipboard()});
-$("importBtn").onclick=async()=>{if($("io").value.trim().startsWith("PUNKTEKONTO:")){importText($("io").value);return}
-  let o;try{o=JSON.parse($("io").value)}catch(e){toast("Ungültiger Sicherungstext");return}
-  if(!o||typeof o!=="object"){toast("Ungültiger Sicherungstext");return}
-  for(const id of Object.keys(progs))if(!(id in o)){delete progs[id];try{await store.del(id)}catch(e){}}
-  for(const [id,v] of Object.entries(o)){if(!/^[\w-]{1,60}$/.test(id))continue;progs[id]=clean(v);try{await store.save(id,progs[id])}catch(e){}}
-  render();toast("Sicherung eingespielt");
-};
+$("importBtn").onclick=async()=>{if(!$("io").value.trim()){toast("Bitte zuerst eine Sicherung einfügen");return}if(await importText($("io").value))$("io").value=""};
 
 async function askTips(id,btn){
   const p=progs[id];if(!p||!sampleFn)return;

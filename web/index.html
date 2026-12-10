@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0a0b">
 <title>Punkte Konto</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* VOICE: wie rmit-online.de: klar, selbstbewusst, dunkel
    IDEA: eine Brieftasche voller Kundenkarten, jede in der Farbe ihres Programms
@@ -227,12 +227,25 @@ const local={
   async save(id,p){localStorage.setItem(LS,JSON.stringify(progs))},
   async del(id){localStorage.setItem(LS,JSON.stringify(progs))}
 };
-async function loadJson(path){try{const r=await fetch(path+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();try{localStorage.setItem("pk-cache-"+path,JSON.stringify(j))}catch(e){}return j}catch(e){try{return JSON.parse(localStorage.getItem("pk-cache-"+path)||"null")}catch(e2){return null}}}
+/* Angebote/Karten: sofort den letzten gespeicherten Stand zeigen, dann im Hintergrund frisch laden.
+   In der App (Oberfläche liegt auf dem Handy) kommen die Daten direkt aus GitHub, ohne Netz aus dem Speicher. */
+const REMOTE=location.pathname.indexOf("/punkte-konto/")===0?"":"https://raw.githubusercontent.com/anubiss78/punkte-konto/main/web/";
+const cachedJson=path=>{try{return JSON.parse(localStorage.getItem("pk-cache-"+path)||"null")}catch(e){return null}};
+async function fetchJson(url){const ctl=typeof AbortController!=="undefined"?new AbortController():null;const t=setTimeout(()=>ctl&&ctl.abort(),20000);try{const r=await fetch(url+"?t="+Date.now(),{cache:"no-store",signal:ctl?ctl.signal:undefined});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}}
+async function loadJson(path){
+  try{const j=await fetchJson(REMOTE+path);if(j&&typeof j==="object"){try{localStorage.setItem("pk-cache-"+path,JSON.stringify(j))}catch(e){}return j}}catch(e){}
+  const c=cachedJson(path);if(c)return c;
+  if(REMOTE){try{return await fetchJson(path)}catch(e){}}
+  return null;
+}
+function applyData(o,c){if(o&&typeof o==="object")offers=o;if(c&&typeof c==="object")cardCat=c}
 async function initStore(){
-  store=local;local.load();
+  store=local;
+  applyData(cachedJson("data/offers.json"),cachedJson("data/cards.json"));
+  local.load();
   $("status").textContent="Gespeichert auf diesem Handy";
   const [o,c]=await Promise.all([loadJson("data/offers.json"),loadJson("data/cards.json")]);
-  if(o&&typeof o==="object")offers=o;if(c&&typeof c==="object")cardCat=c;render();
+  applyData(o,c);render();
 }
 function sorted(){return Object.entries(progs).sort((a,b)=>(a[1].order-b[1].order)||a[1].name.localeCompare(b[1].name))}
 function value(p){return p.cpp!=null?p.balance*p.cpp/100:0}

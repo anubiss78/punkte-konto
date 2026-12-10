@@ -2,7 +2,7 @@ name: Android-App bauen
 on:
   workflow_dispatch:
   push:
-    paths: ["capacitor.config.json", "package.json", "assets/**", "signing/**", ".github/workflows/android.yml"]
+    paths: ["capacitor.config.json", "app-shell/**", "package.json", "assets/**", "signing/**", ".github/workflows/android.yml"]
 permissions:
   contents: write
 jobs:
@@ -16,11 +16,13 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - name: Android SDK prüfen
         run: echo "ANDROID_HOME=$ANDROID_HOME" && ls "$ANDROID_HOME"
-      - name: Seiten-Adresse eintragen
+      - name: Oberfläche in die App packen (damit sie ohne Internet startet)
         run: |
-          OWNER="${GITHUB_REPOSITORY_OWNER,,}"; REPO="${GITHUB_REPOSITORY#*/}"
-          sed -i "s#https://OWNER.github.io/REPO/#https://$OWNER.github.io/$REPO/#" capacitor.config.json
-          cat capacitor.config.json
+          rm -rf www && mkdir www
+          cp -r web/data www/data
+          cp web/index.html www/app.html
+          cp app-shell/index.html www/index.html
+          ls -R www
       - run: npm install
       - run: npx cap add android
       - run: npx capacitor-assets generate --android

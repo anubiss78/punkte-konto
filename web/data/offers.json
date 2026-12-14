@@ -1,7 +1,7 @@
 {
  "amex-membership-rewards": {
   "program": "Amex Membership Rewards",
-  "updated": "2026-12-07",
+  "updated": "2026-12-14",
   "items": [
    {
     "kind": "sammeln",
@@ -52,42 +52,58 @@
     "source": "dealdoktor.de"
    },
    {
-    "kind": "sammeln",
-    "title": "Amex Offers: 750 Punkte für 10 Zahlungen",
-    "detail": "10 Zahlungen ab je 20 €, überall. Personalisiert.",
-    "until": "2026-12-08",
-    "url": "https://www.dealdoktor.de/amex-offers/",
-    "source": "dealdoktor.de"
-   },
-   {
-    "kind": "einloesen",
-    "title": "30 % Transferbonus zu ALL Accor",
-    "detail": "Statt 3:1 jetzt 30:13, aus 30.000 MR werden 13.000 Accor-Punkte. Accor-Konto vorher verknüpfen, Namen müssen exakt übereinstimmen.",
-    "until": "2026-12-13",
-    "url": "https://pointsmag.com/membership-rewards-accor-transferbonus/",
-    "source": "pointsmag.com"
-   },
-   {
     "kind": "einloesen",
     "title": "Flying Blue Promo Rewards Dezember",
     "detail": "Bis zu 50 % Rabatt, z. B. Amsterdam ↔ München Economy ab 4.000 Meilen, Business innerhalb Europas ab 15.000. MR wandeln 5:4 zu Flying Blue. Reisen bis 31.05.2027.",
     "until": "2026-12-31",
     "url": "https://cloud9club.net/flying-blue-promo-rewards/",
     "source": "cloud9club.net"
+   },
+   {
+    "kind": "sammeln",
+    "title": "Amex Offers: Evaneos 30.000 Extrapunkte",
+    "detail": "Reise bei Evaneos ab 2.500 € mit der Amex bezahlen. Personalisiert, in der Amex App aktivieren.",
+    "until": "2027-04-08",
+    "url": "https://reisetopia.de/deals/amex-offer-uebersicht/",
+    "source": "reisetopia.de"
+   },
+   {
+    "kind": "sammeln",
+    "title": "Amex Offers: Multipolster 2.500 Extrapunkte",
+    "detail": "Ab 250 € Umsatz. Personalisiert.",
+    "until": "2027-01-31",
+    "url": "https://reisetopia.de/deals/amex-offer-uebersicht/",
+    "source": "reisetopia.de"
+   },
+   {
+    "kind": "sammeln",
+    "title": "Amex Offers: Müller, OTTO, XXXLutz je 500 Extrapunkte",
+    "detail": "Müller ab 30 €, OTTO und XXXLutz ab 50 € Umsatz. Personalisiert.",
+    "until": "2026-12-31",
+    "url": "https://reisetopia.de/deals/amex-offer-uebersicht/",
+    "source": "reisetopia.de"
+   },
+   {
+    "kind": "sammeln",
+    "title": "Amex Offers: E.ON Drive 300 Extrapunkte",
+    "detail": "Ab 30 € Umsatz, bis zu 2-mal. Personalisiert.",
+    "until": "2026-12-31",
+    "url": "https://reisetopia.de/deals/amex-offer-uebersicht/",
+    "source": "reisetopia.de"
    }
   ]
  },
  "hilton-honors": {
   "program": "Hilton Honors",
-  "updated": "2026-12-07",
+  "updated": "2026-12-14",
   "items": [
    {
     "kind": "sammeln",
-    "title": "More Points to Play: 1.000 Bonuspunkte pro Aufenthalt",
-    "detail": "3.000 Punkte in Luxus-, Lifestyle-, Resort- und All-inclusive-Hotels. Registrierung vor dem Aufenthalt nötig, auch Prämienaufenthalte zählen, kein Limit.",
+    "title": "More Points to Play: 1.000 bis 3.000 Bonuspunkte pro Aufenthalt",
+    "detail": "Vorher anmelden. 3.000 Punkte in Luxus-, Lifestyle- und Resorthotels (z. B. Conrad, Waldorf Astoria, Curio), sonst 1.000. Abreise bis 31.12., auch Prämienaufenthalte zählen.",
     "until": "2026-12-31",
-    "url": "https://onemileatatime.com/deals/hilton-honors-promotion/",
-    "source": "onemileatatime.com"
+    "url": "https://pointsmag.com/hilton-honors-bonuspunkte-promotion/",
+    "source": "pointsmag.com"
    },
    {
     "kind": "sammeln",
@@ -104,12 +120,20 @@
     "until": "dauerhaft",
     "url": "https://www.loyaltytip.com/hotel/hilton-honors/hilton-honors-promotions/",
     "source": "loyaltytip.com"
+   },
+   {
+    "kind": "einloesen",
+    "title": "Punkte kaufen mit 120 % Bonus",
+    "detail": "Ab 3.000 Punkten, ca. 0,40 Cent pro Punkt statt 0,88. Bis 300.000 gekaufte Punkte. Lohnt sich nur für eine konkrete Prämiennacht. Personalisiert.",
+    "until": "2026-12-31",
+    "url": "https://pointsmag.com/hilton-honors-punkte-mit-bonus-kaufen/",
+    "source": "pointsmag.com"
    }
   ]
  },
  "miles-more": {
   "program": "Miles & More",
-  "updated": "2026-12-07",
+  "updated": "2026-12-14",
   "items": [
    {
     "kind": "sammeln",
@@ -139,7 +163,7 @@
     "kind": "einloesen",
     "title": "Payback zu Miles & More: aktuell kein Bonus",
     "detail": "Der letzte Transferbonus (10 %) lief im Juli 2026, davor 25 % im Januar. Im Januar lohnt es sich oft zu warten.",
-    "until": "Stand 07.12.2026",
+    "until": "Stand 14.12.2026",
     "url": "https://meilenoptimieren.com/transferbonus-payback-miles-and-more/",
     "source": "meilenoptimieren.com"
    },
@@ -206,12 +230,20 @@
     "until": "2026-12-31",
     "url": "https://meilenoptimieren.com/miles-and-more-meilenschnaeppchen-angebote/",
     "source": "meilenoptimieren.com"
+   },
+   {
+    "kind": "einloesen",
+    "title": "Bundle&Go: Meilen kaufen mit 50 bis 60 % Bonus",
+    "detail": "Nur der erste Bundle-Kauf. Z. B. 125 € für 7.500 bis 8.000 Meilen, X-Large 2.650 € für bis zu 240.000 Meilen (ca. 1,1 Cent pro Meile). Lohnt nur mit konkretem Prämienflug.",
+    "until": "2026-12-31",
+    "url": "https://pointsmag.com/miles-and-more-bundle-and-go-promotion/",
+    "source": "pointsmag.com"
    }
   ]
  },
  "payback": {
   "program": "Payback",
-  "updated": "2026-12-07",
+  "updated": "2026-12-14",
   "items": [
    {
     "kind": "sammeln",
@@ -222,18 +254,10 @@
     "source": "meilen-meister.de"
    },
    {
-    "kind": "sammeln",
-    "title": "PAYBACK Amex: 250 Extrapunkte",
-    "detail": "Für 5 Zahlungen ab je 20 € mit der PAYBACK American Express Karte. Personalisiert, vorher aktivieren.",
-    "until": "2026-12-08",
-    "url": "https://www.mydealz.de/deals/american-express-payback-amex-250-extra-punkte-fur-5-zahlungen-ab-je-20-eur-bis-08122026-personalisiert-2865869",
-    "source": "mydealz.de"
-   },
-   {
     "kind": "einloesen",
     "title": "Umwandlung zu Miles & More: aktuell kein Bonus",
     "detail": "Regulär 1 Punkt = 1 Meile. Letzte Boni: 25 % im Januar 2026 und 10 % im Juli 2026 (ab 4.000 Punkten). Wer nicht dringend Meilen braucht, wartet auf die nächste Aktion.",
-    "until": "Stand 07.12.2026",
+    "until": "Stand 14.12.2026",
     "url": "https://meilenoptimieren.com/transferbonus-payback-miles-and-more/",
     "source": "meilenoptimieren.com"
    }

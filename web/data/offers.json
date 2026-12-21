@@ -1,7 +1,7 @@
 {
  "amex-membership-rewards": {
   "program": "Amex Membership Rewards",
-  "updated": "2026-12-14",
+  "updated": "2026-12-21",
   "items": [
    {
     "kind": "sammeln",
@@ -95,7 +95,7 @@
  },
  "hilton-honors": {
   "program": "Hilton Honors",
-  "updated": "2026-12-14",
+  "updated": "2026-12-21",
   "items": [
    {
     "kind": "sammeln",
@@ -128,12 +128,20 @@
     "until": "2026-12-31",
     "url": "https://pointsmag.com/hilton-honors-punkte-mit-bonus-kaufen/",
     "source": "pointsmag.com"
+   },
+   {
+    "kind": "sammeln",
+    "title": "Ab 15.01.: 1.000 Punkte pro Aufenthalt, 5.000 extra jeden 5. Aufenthalt",
+    "detail": "Neue weltweite Promotion für Aufenthalte vom 15.01. bis 15.04.2027. Vor dem Check-out anmelden. 5 Aufenthalte bringen 10.000 Bonuspunkte.",
+    "until": "2027-04-15",
+    "url": "https://pointstopictures.com/news/hilton-more-stays-more-points-january-april-2027/",
+    "source": "pointstopictures.com"
    }
   ]
  },
  "miles-more": {
   "program": "Miles & More",
-  "updated": "2026-12-14",
+  "updated": "2026-12-21",
   "items": [
    {
     "kind": "sammeln",
@@ -162,8 +170,8 @@
    {
     "kind": "einloesen",
     "title": "Payback zu Miles & More: aktuell kein Bonus",
-    "detail": "Der letzte Transferbonus (10 %) lief im Juli 2026, davor 25 % im Januar. Im Januar lohnt es sich oft zu warten.",
-    "until": "Stand 14.12.2026",
+    "detail": "Der letzte Transferbonus (10 %) lief im Juli 2026, davor 25 % im Januar. Im Januar gab es zuletzt oft einen Bonus, warten kann sich lohnen.",
+    "until": "Stand 21.12.2026",
     "url": "https://meilenoptimieren.com/transferbonus-payback-miles-and-more/",
     "source": "meilenoptimieren.com"
    },
@@ -171,7 +179,7 @@
     "kind": "sammeln",
     "title": "My Activity Challenge: bis zu 6.000 Bonusmeilen",
     "detail": "Personalisiert in der App unter My Challenge aktivieren. Bonus ab einer Ziel-Meilenzahl bei Partnern, z. B. 1.500 Meilen bei 22.500 gesammelten.",
-    "until": "2026-12-31",
+    "until": "2027-01-01",
     "url": "https://reisetopia.de/deals/miles-more-my-activity-take-off-challenge/",
     "source": "reisetopia.de"
    },
@@ -238,12 +246,36 @@
     "until": "2026-12-31",
     "url": "https://pointsmag.com/miles-and-more-bundle-and-go-promotion/",
     "source": "pointsmag.com"
+   },
+   {
+    "kind": "sammeln",
+    "title": "Amazon: nur noch bis 31.12. Meilen",
+    "detail": "Danach endet die Partnerschaft. Einkauf im Browser über miles-and-more.com/amazon starten, die Amazon-App zählt nicht. Zahlung mit der Miles & More Kreditkarte bringt weiter Meilen.",
+    "until": "2026-12-31",
+    "url": "https://www.drweb.de/miles-and-more-amazon-partnerschaft-ende-2026/",
+    "source": "drweb.de"
+   },
+   {
+    "kind": "sammeln",
+    "title": "Hertz: doppelte bis vierfache Meilen",
+    "detail": "Buchung bis 31.12., Anmietung bis 19.03.2027. Bei 7 bis 21 Tagen insgesamt 2.000 Meilen, mit Elektroauto 4.000.",
+    "until": "2026-12-31",
+    "url": "https://meilenoptimieren.com/miles-and-more-aktionen/",
+    "source": "meilenoptimieren.com"
+   },
+   {
+    "kind": "sammeln",
+    "title": "PAYBACK Amex: bis zu 5.000 Punkte Willkommensbonus",
+    "detail": "3.000 Punkte nach Kartenausstellung, 2.000 weitere bei 500 € Umsatz in 2 Monaten. Punkte 1:1 in Meilen umwandelbar.",
+    "until": "2027-02-15",
+    "url": "https://meilenoptimieren.com/miles-and-more-aktionen/",
+    "source": "meilenoptimieren.com"
    }
   ]
  },
  "payback": {
   "program": "Payback",
-  "updated": "2026-12-14",
+  "updated": "2026-12-21",
   "items": [
    {
     "kind": "sammeln",
@@ -257,8 +289,16 @@
     "kind": "einloesen",
     "title": "Umwandlung zu Miles & More: aktuell kein Bonus",
     "detail": "Regulär 1 Punkt = 1 Meile. Letzte Boni: 25 % im Januar 2026 und 10 % im Juli 2026 (ab 4.000 Punkten). Wer nicht dringend Meilen braucht, wartet auf die nächste Aktion.",
-    "until": "Stand 14.12.2026",
+    "until": "Stand 21.12.2026",
     "url": "https://meilenoptimieren.com/transferbonus-payback-miles-and-more/",
+    "source": "meilenoptimieren.com"
+   },
+   {
+    "kind": "sammeln",
+    "title": "PAYBACK Amex: bis zu 5.000 Punkte Willkommensbonus",
+    "detail": "3.000 Punkte nach Kartenausstellung ohne Mindestumsatz, 2.000 weitere bei 500 € Umsatz in den ersten 2 Monaten.",
+    "until": "2027-02-15",
+    "url": "https://meilenoptimieren.com/miles-and-more-aktionen/",
     "source": "meilenoptimieren.com"
    }
   ]
